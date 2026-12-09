@@ -128,5 +128,5 @@ Edit the `config/bridge_config.yaml` file to change the topics according to the 
 Launch the robot in gazebo
 ```
 colcon build --packages-select mobile_robot
-ros2 launch mobile_robot gazebo_launch.py
+ros2 launch mobile_robot gazebo_sim.launch.py
 ```
