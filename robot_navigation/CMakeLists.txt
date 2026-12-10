@@ -8,17 +8,17 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
 add_executable(obs_avoid src/obs_avoid.cpp)
-ament_target_dependencies(obs_avoid rclcpp std_msgs geometry_msgs)
+ament_target_dependencies(obs_avoid rclcpp sensor_msgs geometry_msgs)
 
 add_executable(scan_pub src/scan_pub.cpp)
-ament_target_dependencies(scan_pub rclcpp std_msgs geometry_msgs)
+ament_target_dependencies(scan_pub rclcpp sensor_msgs geometry_msgs)
 
 add_executable(robot_teleop src/teleop_node.cpp)
-ament_target_dependencies(robot_teleop rclcpp std_msgs geometry_msgs)
+ament_target_dependencies(robot_teleop rclcpp sensor_msgs geometry_msgs)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
