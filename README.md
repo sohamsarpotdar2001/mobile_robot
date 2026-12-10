@@ -41,6 +41,7 @@ sudo apt update && sudo apt install -y \
 
 > Onshape's URDF exporter does not add collision tags to the extracted links. Do it manually using the `add_collisions.py` script.
 > ```
+> cd robot_description/scripts
 > python3 add_collisions.py robot.urdf robot_with_collisions.urdf
 > ```
 
