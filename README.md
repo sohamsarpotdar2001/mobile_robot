@@ -71,14 +71,14 @@ Edit the `robot_description/launch/rviz_view.launch.py` file to replace the line
 Build the workspace
 ```
 cd ~/ros2_ws
-colcon build --packages-select mobile_robot
+colcon build
 echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
 Launch the robot
 ```
-ros2 launch mobile_robot assembly_launch.py
+ros2 launch robot_description rviz_view.launch.py
 ```
 
 ---
@@ -88,18 +88,18 @@ ros2 launch mobile_robot assembly_launch.py
 ### Create SDF from URDF
 Move your robot meshes to the repo
 ```
-mv ~/meshes/* ~/ros2_ws/src/mobile_robot/meshes
+mv ~/meshes/* ~/ros2_ws/src/mobile_robot/robot_description/meshes
 ```
 
 Generate SDF
 ```
-cd ~/ros2_ws/src/mobile_robot/urdf
+cd ~/ros2_ws/src/mobile_robot/robot_description/urdf
 gz sdf robot_with_collisions.urdf robot.sdf
 ```
 
 Move sdf file to `models` directory of the repo.
 ```
-cd ~/ros2_ws/src/mobile_robot/models
+cd ~/ros2_ws/src/mobile_robot/robot_gazebo/models
 mkdir robot
 mv ../urdf/robot.sdf robot/model.sdf
 ```
@@ -112,8 +112,8 @@ Edit `model.config` to change the name of the model to `robot`
 
 Inspect the generated SDF
 ```
-export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:~/ros2_ws/install/mobile_robot/share/
-cd mobile_robot/models/robot
+export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:~/ros2_ws/install/robot_description/share/
+cd mobile_robot/robot_gazebo/models/robot
 gz sim model.sdf
 ```
 
@@ -121,13 +121,13 @@ Check if all the links and joints are positioned properly. Look at the collision
 Edit the sdf file accordingly if needed.
 
 ### Gazebo launch file
-Edit the `launch/gazebo_launch.py` file to change the `urdf_file` and `model_path` variables.
+Edit the `robot_bringup/launch/robot_bringup.launch.py` file to change the `urdf_file` and `model_path` variables.
 If your robot does not have a camera, remove the `ros_gz_image` variable.
 
-Edit the `config/bridge_config.yaml` file to change the topics according to the plugins configured in urdf file.
+Edit the `robot_bringup/config/bridge_config.yaml` file to change the topics according to the plugins configured in urdf file.
 
 Launch the robot in gazebo
 ```
-colcon build --packages-select mobile_robot
-ros2 launch mobile_robot gazebo_sim.launch.py
+colcon build
+ros2 launch robot_gazebo robot_bringup.launch.py
 ```
