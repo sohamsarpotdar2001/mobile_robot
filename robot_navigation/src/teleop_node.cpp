@@ -56,23 +56,23 @@ public:
                 switch (key)
                 {
                     case 'w':
-                        cmd.linear.x = 0.5;
+                        cmd.linear.x = 2.5;
                         cmd.angular.z = 0.0;
                         break;
 
                     case 's':
-                        cmd.linear.x = -0.5;
+                        cmd.linear.x = -2.5;
                         cmd.angular.z = 0.0;
                         break;
 
                     case 'a':
                         cmd.linear.x = 0.0;
-                        cmd.angular.z = 1.0;
+                        cmd.angular.z = 1.5;
                         break;
 
                     case 'd':
                         cmd.linear.x = 0.0;
-                        cmd.angular.z = -1.0;
+                        cmd.angular.z = -1.5;
                         break;
 
                     case 'x':
