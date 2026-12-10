@@ -65,8 +65,8 @@ mkdir -p ros2_ws/src; cd ros2_ws/src
 git clone https://github.com/sohamsarpotdar2001/mobile_robot.git
 ```
 
-Copy your `robot_with_collisions.urdf` file to `mobile_robot/urdf/` directory.
-Edit the `launch/assembly_launch.py` file to replace the line 13 with `robot_with_collisions.urdf` name.
+Copy your `robot_with_collisions.urdf` file to `mobile_robot/robot_description/urdf/` directory.
+Edit the `robot_description/launch/rviz_view.launch.py` file to replace the line 10 with `robot_with_collisions.urdf` name.
 
 Build the workspace
 ```
