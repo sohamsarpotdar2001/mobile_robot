@@ -7,8 +7,6 @@ from launch.actions import IncludeLaunchDescription, TimerAction, GroupAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 def generate_launch_description():
-    robot_gazebo_dir = get_package_share_directory('robot_gazebo')
-    robot_description_dir = get_package_share_directory('robot_description')
     robot_bringup_dir = get_package_share_directory('robot_bringup')
     robot_navigation_dir = get_package_share_directory('robot_navigation')
     
