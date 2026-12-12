@@ -9,7 +9,7 @@ ROS 2: Jazzy Jalisco
 Simulator: Gazebo Harmonic
 ```
 
-### Required Packages
+### Prerequisites
 
 [//]: # (Get latest ROS 2 version link)
 
@@ -28,20 +28,20 @@ sudo apt update && sudo apt install -y \
 
 ---
 
-## CAD to URDF
-* Login to [Onshape](https://www.onshape.com/en/) and create a robot model.
-* Make every part in a seperate Part Studio and import them later in the Assembly.
-* Avoid using sub-assemblies in the final robot assembly. Sub-assemblies are exported with all its contained meshes instead of one single part, so the urdf file includes them as seperate links.
-  * To make a single part from an assembly, open the part studio and use `Union` or `Boolean` functions to fuse all the parts into one single part.
-* Rename every joint according to the link names.
-* Export the assembly as URDF. Meshes type - STL(Binary)
-* Extract the `meshes` and `urdf` directories.
+## Convert a CAD assembly to URDF
+* Create a robot model in Onshape.
+* Model parts in separate Part Studios, then assemble them.
+* Avoid subassemblies in the final assembly if you want each exported link to correspond to a single part. If necessary, use Onshape’s Union or Boolean tools to combine parts.
+* Name joints consistently with the links they connect.
+* Export the assembly as URDF and select STL (Binary) for mesh files.
+* Extract the exported meshes and urdf directories into the robot description package.
 
 > Onshape's URDF exporter does not add collision tags to the extracted links. Do it manually using the `add_collisions.py` script.
 > ```
 > cd robot_description/scripts
 > python3 add_collisions.py robot.urdf robot_with_collisions.urdf
 > ```
+Check the generated URDF before using it. Verify mesh paths, link and joint names, inertial values, and collision geometry.
 
 ---
 
