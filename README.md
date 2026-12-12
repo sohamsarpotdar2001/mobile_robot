@@ -31,10 +31,10 @@ sudo apt update && sudo apt install -y \
 ## Convert a CAD assembly to URDF
 * Create a robot model in Onshape.
 * Model parts in separate Part Studios, then assemble them.
-* Avoid subassemblies in the final assembly if you want each exported link to correspond to a single part. If necessary, use Onshape’s Union or Boolean tools to combine parts.
+* Avoid subassemblies in the final assembly if you want each exported link to correspond to a single part. If necessary, use Onshape’s `Union` or `Boolean` tools to combine parts.
 * Name joints consistently with the links they connect.
 * Export the assembly as URDF and select STL (Binary) for mesh files.
-* Extract the exported meshes and urdf directories into the robot description package.
+* Extract the exported `meshes` and `urdf` directories into the robot description package.
 
 > Onshape's URDF exporter does not add collision tags to the extracted links. Do it manually using the `add_collisions.py` script.
 > ```
@@ -45,13 +45,13 @@ Check the generated URDF before using it. Verify mesh paths, link and joint name
 
 ---
 
-## URDF Plugins
-Add plugins for sensors and robot controller
-Refer these for syntax - 
-* https://github.com/maponarooo/URDF-Gazebo-Harmonic-sensors
-* https://medium.com/@alitekes1/gazebo-sim-plugin-and-sensors-for-acquire-data-from-simulation-environment-681d8e2ad853
+## Configure Gazebo plugins
 
-Also, take a look at `urdf/mobile_robot.urdf` in the repo.
+Add the Gazebo plugins needed for your robot’s sensors and drive controller. Refer to these examples for plugin configuration: 
+* [URDF Gazebo Harmonic sensors](https://github.com/maponarooo/URDF-Gazebo-Harmonic-sensors)
+* [Gazebo simulation plugins and sensors](https://medium.com/@alitekes1/gazebo-sim-plugin-and-sensors-for-acquire-data-from-simulation-environment-681d8e2ad853)
+
+The repository’s `robot_description/urdf/mobile_robot.urdf` provides another configuration example. Plugin names, topic names, and message types should match the bridge configuration used by your setup.
 
 ---
 
