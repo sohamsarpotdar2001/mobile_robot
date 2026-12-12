@@ -1,15 +1,13 @@
-# Simulation of mobile robot in Gazebo
+# Differential-Drive Robot Simulation in ROS 2 and Gazebo
 
-A ROS 2 & Gazebo simulation package for a differential-drive mobile robot. This repository contains the complete robot description (URDF/Xacro), kinematic modeling, sensor integration, obstacle avoidance, and teleoperation control setups.
+A ROS 2 and Gazebo simulation setup for a differential-drive mobile robot. The repository includes a robot description (URDF/Xacro), sensor and controller configuration, obstacle-avoidance examples, and teleoperation support.
 
----
-
-## Prerequisites & Dependencies
-
-### System Tested with
-* **OS:** Ubuntu 24.04 LTS
-* **ROS 2:** Jazzy Jalisco
-* **Simulator:** Gazebo Harmonic
+### Tested environment
+```
+OS: Ubuntu 24.04 LTS
+ROS 2: Jazzy Jalisco
+Simulator: Gazebo Harmonic
+```
 
 ### Required Packages
 
