@@ -55,18 +55,19 @@ The repository’s `robot_description/urdf/mobile_robot.urdf` provides another c
 
 ---
 
-## Launch setup
-Setup ROS 2 workspace
+## Set up the workspace
+
+Create a ROS 2 workspace and clone the repository:
 ```
-cd $HOME
-mkdir -p ros2_ws/src; cd ros2_ws/src
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
 git clone https://github.com/sohamsarpotdar2001/mobile_robot.git
 ```
 
-Copy your `robot_with_collisions.urdf` file to `mobile_robot/robot_description/urdf/` directory.
-Edit the `robot_description/launch/rviz_view.launch.py` file to replace the line 10 with `robot_with_collisions.urdf` name.
+Copy your generated URDF into the package.
+Edit the `robot_description/launch/rviz_view.launch.py` file to use the filename you copied.
 
-Build the workspace
+Build the workspace and source its setup file:
 ```
 cd ~/ros2_ws
 colcon build
@@ -74,7 +75,7 @@ echo "source ~/ros2_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-Launch the robot
+View the robot in RViz
 ```
 ros2 launch robot_description rviz_view.launch.py
 ```
