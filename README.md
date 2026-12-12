@@ -84,26 +84,31 @@ ros2 launch robot_description rviz_view.launch.py
 
 ## Gazebo Simulation
 
-### Create SDF from URDF
-Move your robot meshes to the repo
+### Prepare the robot model for Gazebo
+
+Copy the robot’s meshes into the description package, preserving any directory structure referenced by the URDF:
 ```
 mv ~/meshes/* ~/ros2_ws/src/mobile_robot/robot_description/meshes
 ```
 
-Generate SDF
+Generate an SDF file from the URDF:
 ```
 cd ~/ros2_ws/src/mobile_robot/robot_description/urdf
-gz sdf robot_with_collisions.urdf robot.sdf
+gz sdf -p robot_with_collisions.urdf > robot.sdf
 ```
+Inspect the output and check that the model’s links, joints, meshes, collision geometry, and plugin configuration are correct. Conversion may require manual SDF edits, especially for plugins or unsupported URDF elements.
 
-Move sdf file to `models` directory of the repo.
+Move the SDF into a model directory:
 ```
 cd ~/ros2_ws/src/mobile_robot/robot_gazebo/models
-mkdir robot
-mv ../urdf/robot.sdf robot/model.sdf
+mkdir -p robot
+mv ~/ros2_ws/src/mobile_robot/robot_description/urdf/robot.sdf \
+  robot/model.sdf
+cp mobile_robot/model.config robot/model.config
 ```
+Edit `robot/model.config` so its model name and SDF filename match the new model. For example, the model name should be `robot`, and the SDF filename should be `model.sdf`.
 
-Copy `model.config` from mobile_robot to robot direectory
+To inspect the model in Gazebo, make sure Gazebo can find the model and its mesh resources. For a source workspace, you can temporarily add the model directory to the resource path:
 ```
 cp models/mobile_robot/model.config models/robot/model.config
 ```
